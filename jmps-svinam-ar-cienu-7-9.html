@@ -329,14 +329,14 @@ h2{font-family:'SvCond',Impact,sans-serif;font-weight:400;font-size:58px;letter-
 #again{right:70px!important;bottom:20px!important}
 
 /* --- 1. balsojums --- */
-#vote{display:flex;gap:34px;height:548px;margin-top:12px}
-#stCard{flex:1;background:#1d070b;color:#fff;border-radius:6px;padding:36px 44px;display:flex;flex-direction:column;position:relative;overflow:hidden}
-#stCard .no{font:400 120px/1 'SvCond',Impact,sans-serif;color:rgba(255,255,255,.08);position:absolute;right:30px;top:10px}
-#stCard .st{font:600 46px/1.15 'SvGeo',sans-serif;margin-top:40px;flex:1}
-#stCard .fact{display:none;background:#FBF7F0;color:#2b2224;border-left:10px solid var(--sarkans2);padding:16px 22px;font:300 25px/1.3 'SvGeo',sans-serif}
-#stCard .fact b{font-weight:600;color:var(--sarkans2)}
-#stCard .fact.on{display:block}
-#vSide{width:520px;display:flex;flex-direction:column;gap:14px}
+.vote{display:flex;gap:34px;height:548px;margin-top:12px}
+.stCard{flex:1;background:#1d070b;color:#fff;border-radius:6px;padding:36px 44px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.stCard .no{font:400 120px/1 'SvCond',Impact,sans-serif;color:rgba(255,255,255,.08);position:absolute;right:30px;top:10px}
+.stCard .st{font:600 46px/1.15 'SvGeo',sans-serif;margin-top:40px;flex:1}
+.stCard .fact{display:none;background:#FBF7F0;color:#2b2224;border-left:10px solid var(--sarkans2);padding:16px 22px;font:300 25px/1.3 'SvGeo',sans-serif}
+.stCard .fact b{font-weight:600;color:var(--sarkans2)}
+.stCard .fact.on{display:block}
+.vSide{width:520px;display:flex;flex-direction:column;gap:14px}
 .vb{display:flex;align-items:center;gap:14px;background:#fff;border:3px solid #D9CDBD;border-radius:6px;padding:12px 16px;cursor:pointer;user-select:none}
 .vb .lb{font:600 28px 'SvGeo',sans-serif;width:262px;line-height:1.1}
 .vb .bar{flex:1;height:26px;background:#EFE5D5;position:relative}
@@ -425,9 +425,9 @@ h2{font-family:'SvCond',Impact,sans-serif;font-weight:400;font-size:58px;letter-
 #poster .pbtns{position:absolute;right:56px;bottom:46px;display:flex;gap:14px;z-index:3}
 @media print{
  #printArea .mp{width:210mm;height:297mm}
- #printArea .tp{left:16mm;right:16mm;top:12mm;font-size:13pt}
- #printArea .scr{left:17mm;top:18mm;font-size:48pt}
- #printArea .bg{left:14mm;right:14mm;top:42mm;font-size:150pt}
+ #printArea .tp{left:16mm;right:16mm;top:10mm;font-size:12pt}
+ #printArea .scr{left:17mm;top:21mm;font-size:46pt}
+ #printArea .bg{left:14mm;right:14mm;top:45mm;font-size:150pt}
  #printArea .band{left:0;right:0;bottom:0;height:30mm}
  #printArea ol{left:16mm;right:16mm;top:156mm;bottom:40mm;justify-content:space-evenly}
  #printArea .ft{left:16mm;bottom:10mm;font-size:24pt;color:#fff}
@@ -436,9 +436,9 @@ h2{font-family:'SvCond',Impact,sans-serif;font-weight:400;font-size:58px;letter-
 /* ===== lielāki burti (2. dec.) ===== */
 h2{font-size:64px}
 .lead{font-size:30px}
-#stCard .st{font-size:54px}
-#s5 #stCard .st{font-size:48px!important}
-#stCard .fact{font-size:29px}
+.stCard .st{font-size:54px}
+#s5 .stCard .st{font-size:48px!important}
+.stCard .fact{font-size:29px}
 .vb .lb{font-size:31px}
 .hint{font-size:22px}
 #events button{font-size:21px}
@@ -459,6 +459,14 @@ h2{font-size:64px}
 #credit b{font-size:19px;color:var(--zils);font-weight:700}
 #fsBtn{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.75);border-radius:24px;padding:8px 18px;font:700 20px Candara,Aptos,'SvGeo',sans-serif;cursor:pointer;margin-left:12px;white-space:nowrap}
 #fsBtn:hover{background:rgba(255,255,255,.15)}
+/* ===== tāfeles pieskārienu izmēri (audits) ===== */
+#dots{gap:8px}
+#dots button{width:56px!important;height:56px!important;font-size:22px!important}
+#fsBtn,#infoBtn{min-height:56px}
+#again{min-height:56px;padding:8px 20px!important}
+#top .t2{font-size:18px}
+#events button{min-height:56px}
+.grp .tally button{width:56px;height:56px}
 </style>
 </head>
 <body>
@@ -496,9 +504,9 @@ h2{font-size:64px}
   <section class="sec" id="s1">
     <h2>Piekrītu vai nepiekrītu?</h2>
     <div class="lead">Paceliet roku! Skolotājs saskaita balsis. Tad atklājiet, ko saka noteikumi un eksperti.</div>
-    <div id="vote">
-      <div id="stCard"><div class="no" id="stNo"></div><div class="st" id="stTx"></div><div class="fact" id="stFact"></div></div>
-      <div id="vSide">
+    <div class="vote">
+      <div class="stCard"><div class="no" id="stNo"></div><div class="st" id="stTx"></div><div class="fact" id="stFact"></div></div>
+      <div class="vSide">
         <div class="vb y" data-k="y"><span class="lb">👍 Piekrītu</span><span class="bar"><i></i></span><span class="c">0</span></div>
         <div class="vb n" data-k="n"><span class="lb">👎 Nepiekrītu</span><span class="bar"><i></i></span><span class="c">0</span></div>
         <div class="vb q" data-k="q"><span class="lb">🤔 Nezinu</span><span class="bar"><i></i></span><span class="c">0</span></div>
@@ -544,9 +552,9 @@ h2{font-size:64px}
   <section class="sec" id="s5">
     <h2>Dilemmas</h2>
     <div class="lead">Pieņemami vai nepieņemami? Paceliet roku, tad pārrunājiet!</div>
-    <div id="vote">
-      <div id="stCard"><div class="no" id="dlNo"></div><div class="st" id="dlTx" style="font-size:42px"></div><div class="fact" id="dlFact"></div></div>
-      <div id="vSide">
+    <div class="vote">
+      <div class="stCard"><div class="no" id="dlNo"></div><div class="st" id="dlTx" style="font-size:42px"></div><div class="fact" id="dlFact"></div></div>
+      <div class="vSide">
         <div class="vb y" data-k="y"><span class="lb">✅ Pieņemami</span><span class="bar"><i></i></span><span class="c">0</span></div>
         <div class="vb n" data-k="n"><span class="lb">⛔ Nepieņemami</span><span class="bar"><i></i></span><span class="c">0</span></div>
         <div class="vb q" data-k="q"><span class="lb">⚖️ Atkarīgs no situācijas</span><span class="bar"><i></i></span><span class="c">0</span></div>
@@ -660,7 +668,7 @@ function go(n){if(n<0||n>=SECS.length)return;const was=cur;cur=n;if(n===0&&was!=
     if(i>0){const mb=document.createElement('button');mb.innerHTML=`<img src="${IMG[MENUIMG[i]]}" alt=""><span>${i}. ${s}</span>`;mb.onclick=()=>go(i);m.appendChild(mb);}});
   go(0);})();
 /* SĀKUMA EFEKTS: zelta aizkars un spīdumi */
-function openCurtain(){const s=document.getElementById('s0');s.classList.remove('open');void s.offsetWidth;setTimeout(()=>s.classList.add('open'),600);}
+function openCurtain(){const s=document.getElementById('s0');const els=s.querySelectorAll('.curt,#valance');els.forEach(e=>e.style.transition='none');s.classList.remove('open');void s.offsetWidth;els.forEach(e=>e.style.transition='');clearTimeout(openCurtain.t);openCurtain.t=setTimeout(()=>s.classList.add('open'),700);}
 (function(){const c=document.getElementById('spark'),x=c.getContext('2d');const P=[];
  for(let i=0;i<110;i++)P.push({x:Math.random()*1600,y:Math.random()*724,r:2+Math.random()*9,vy:.15+Math.random()*.5,vx:(Math.random()-.5)*.25,a:Math.random()*6.28,s:.01+Math.random()*.03});
  function f(){if(cur===0){x.clearRect(0,0,1600,724);for(const p of P){p.y-=p.vy;p.x+=p.vx;p.a+=p.s;if(p.y<-20){p.y=744;p.x=Math.random()*1600;}
@@ -796,8 +804,13 @@ function fitBig(){const b=document.querySelector('#poster79 .big');if(!b)return;
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fitBig);fitBig();
 openCurtain();
 
+function openNewTab(){try{window.open(location.href,'_blank');}catch(e){}}
 function toggleFs(){const d=document,el=d.documentElement;
-  if(!(d.fullscreenElement||d.webkitFullscreenElement)){(el.requestFullscreen||el.webkitRequestFullscreen).call(el);}else{(d.exitFullscreen||d.webkitExitFullscreen).call(d);}}
+  if(!(d.fullscreenElement||d.webkitFullscreenElement)){
+    const req=el.requestFullscreen||el.webkitRequestFullscreen;
+    if(!req||d.fullscreenEnabled===false){openNewTab();return;}
+    try{const p=req.call(el);if(p&&p.catch)p.catch(openNewTab);}catch(e){openNewTab();}
+  }else{const ex=d.exitFullscreen||d.webkitExitFullscreen;try{const p=ex.call(d);if(p&&p.catch)p.catch(()=>{});}catch(e){}}}
 function fsLabel(){const on=!!(document.fullscreenElement||document.webkitFullscreenElement);const b=document.getElementById('fsBtn');b.textContent=on?'✕ Iziet no pilnekrāna':'⛶ Pilnekrāns';b.title=on?'Iziet no pilnekrāna':'Atvērt pilnekrānā';setTimeout(fit,100);}
 document.addEventListener('fullscreenchange',fsLabel);document.addEventListener('webkitfullscreenchange',fsLabel);
 </script>

@@ -430,6 +430,14 @@ h2{font-size:54px}
 #top .t2{font-size:20px}
 #dots{gap:7px}
 #dots button{width:40px;height:40px;font-size:18px}
+/* ===== tāfeles pieskārienu izmēri (audits) ===== */
+#dots{gap:6px}
+#top{padding:0 22px}
+#dots button{width:56px!important;height:56px!important;font-size:22px!important}
+#fsBtn,#infoBtn{min-height:56px}
+#again{min-height:56px;padding:8px 20px!important}
+#top .t2{font-size:18px}
+.grp .vote button{min-height:56px}
 </style>
 </head>
 <body>
@@ -445,12 +453,12 @@ h2{font-size:54px}
   <section class="sec on" id="s0">
     <div id="mg">
       <div class="vt vt1">KLASES STUNDA · 4.–6. KLASE · SVINAM AR CIEŅU</div>
-      <div class="tile t1"><img src="IMG_flag" alt=""></div>
+      <div class="tile t1"><img data-img="flag" alt=""></div>
       <div class="tile t2"><div class="small">Svētki ir laiks,<br>kad prieks ir<br>jādala ar citiem.</div></div>
-      <div class="tile t3"><img src="IMG_egg" alt=""></div>
-      <div class="tile t4"><img src="IMG_opera" alt=""></div>
+      <div class="tile t3"><img data-img="egg" alt=""></div>
+      <div class="tile t4"><img data-img="opera" alt=""></div>
       <div class="tile t5"><div class="bl">Svētku<br>kultūra un<br>laipna<br>uzvedība</div></div>
-      <div class="tile t6"><img src="IMG_flowers" alt=""></div>
+      <div class="tile t6"><img data-img="flowers" alt=""></div>
       <div class="tile t7"><div class="num">4–6</div></div>
       <div id="ttl"><div class="l1">Svinam <span class="sc">ar</span></div><div class="l2">ci<span class="pf">e</span>ņu</div></div>
       <canvas id="spark" width="1000" height="724"></canvas>
@@ -649,7 +657,7 @@ function go(n){if(n<0||n>=SECS.length)return;const was=cur;cur=n;if(n===0&&was!=
     if(i>0){const mb=document.createElement('button');mb.innerHTML=`<img src="${IMG[MENUIMG[i]]}" alt=""><span>${i}. ${s}</span>`;mb.onclick=()=>go(i);m.appendChild(mb);}});
   go(0);})();
 /* SĀKUMA EFEKTS: zelta aizkars un spīdumi */
-function openCurtain(){const s=document.getElementById('s0');s.classList.remove('open');void s.offsetWidth;setTimeout(()=>s.classList.add('open'),600);}
+function openCurtain(){const s=document.getElementById('s0');const els=s.querySelectorAll('.curt,#valance');els.forEach(e=>e.style.transition='none');s.classList.remove('open');void s.offsetWidth;els.forEach(e=>e.style.transition='');clearTimeout(openCurtain.t);openCurtain.t=setTimeout(()=>s.classList.add('open'),700);}
 (function(){const c=document.getElementById('spark'),x=c.getContext('2d');const P=[];
  for(let i=0;i<110;i++)P.push({x:Math.random()*1600,y:Math.random()*724,r:2+Math.random()*9,vy:.15+Math.random()*.5,vx:(Math.random()-.5)*.25,a:Math.random()*6.28,s:.01+Math.random()*.03});
  function f(){if(cur===0){x.clearRect(0,0,1600,724);for(const p of P){p.y-=p.vy;p.x+=p.vx;p.a+=p.s;if(p.y<-20){p.y=744;p.x=Math.random()*1600;}
@@ -815,11 +823,16 @@ function savePdf(){const r=chosen();const c=clsName();const pa=document.getEleme
   const old=document.title;document.title='Musu klases svetku noteikumi'+(c?' '+c.replace(/\s+/g,'-'):'');window.print();setTimeout(()=>document.title=old,1000);}
 function clearPick(){document.querySelectorAll('.pk.own').forEach(d=>d.remove());document.querySelectorAll('.pk').forEach(d=>d.classList.remove('on'));document.getElementById('className').value='';}
 
-document.querySelectorAll('#mg img').forEach(i=>{const k=i.getAttribute('src').replace('IMG_','');if(IMG[k])i.src=IMG[k];});
+document.querySelectorAll('#mg img[data-img]').forEach(i=>{const k=i.dataset.img;if(IMG[k])i.src=IMG[k];});
 openCurtain();
 
+function openNewTab(){try{window.open(location.href,'_blank');}catch(e){}}
 function toggleFs(){const d=document,el=d.documentElement;
-  if(!(d.fullscreenElement||d.webkitFullscreenElement)){(el.requestFullscreen||el.webkitRequestFullscreen).call(el);}else{(d.exitFullscreen||d.webkitExitFullscreen).call(d);}}
+  if(!(d.fullscreenElement||d.webkitFullscreenElement)){
+    const req=el.requestFullscreen||el.webkitRequestFullscreen;
+    if(!req||d.fullscreenEnabled===false){openNewTab();return;}
+    try{const p=req.call(el);if(p&&p.catch)p.catch(openNewTab);}catch(e){openNewTab();}
+  }else{const ex=d.exitFullscreen||d.webkitExitFullscreen;try{const p=ex.call(d);if(p&&p.catch)p.catch(()=>{});}catch(e){}}}
 function fsLabel(){const on=!!(document.fullscreenElement||document.webkitFullscreenElement);const b=document.getElementById('fsBtn');b.textContent=on?'✕ Iziet no pilnekrāna':'⛶ Pilnekrāns';b.title=on?'Iziet no pilnekrāna':'Atvērt pilnekrānā';setTimeout(fit,100);}
 document.addEventListener('fullscreenchange',fsLabel);document.addEventListener('webkitfullscreenchange',fsLabel);
 </script>
