@@ -247,6 +247,12 @@ h2{font-size:58px}
 #secName{flex:1;text-align:center;padding:0 16px}
 #credit{font-family:Aptos,'SvGeo',Candara,sans-serif;font-size:16px;line-height:1.3;text-align:right;color:#5A5551;margin-right:22px;white-space:nowrap}
 #credit b{font-size:19px;color:var(--zils);font-weight:700}
+#fsBtn{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.75);border-radius:24px;padding:8px 18px;font:700 20px Candara,Aptos,'SvGeo',sans-serif;cursor:pointer;margin-left:12px;white-space:nowrap}
+#fsBtn:hover{background:rgba(255,255,255,.15)}
+#top{gap:16px}
+#top .t2{font-size:20px}
+#dots{gap:7px}
+#dots button{width:40px;height:40px;font-size:18px}
 </style>
 </head>
 <body>
@@ -255,6 +261,7 @@ h2{font-size:58px}
     <div class="t1">Svinam ar cieņu</div>
     <div class="t2">Svētku kultūra un laipna uzvedība · 1.–3. klase</div>
     <div id="dots"></div>
+    <button id="fsBtn" onclick="toggleFs()" title="Atvērt pilnekrānā">⛶ Pilnekrāns</button>
     <button id="infoBtn" onclick="showInfo(true)">Skolotājam</button>
   </div>
 
@@ -583,6 +590,11 @@ function savePdf(){const r=chosen();const c=clsName();const pa=document.getEleme
   pa.appendChild(posterEl(r,c,(r.length<=6?26:r.length<=8?24:r.length<=10?22:20)+'pt'));
   const old=document.title;document.title='Musu klases svetku noteikumi'+(c?' '+c.replace(/\s+/g,'-'):'');window.print();setTimeout(()=>document.title=old,1000);}
 function clearPick(){document.querySelectorAll('.pk.own').forEach(d=>d.remove());document.querySelectorAll('.pk').forEach(d=>d.classList.remove('on'));document.getElementById('className').value='';}
+
+function toggleFs(){const d=document,el=d.documentElement;
+  if(!(d.fullscreenElement||d.webkitFullscreenElement)){(el.requestFullscreen||el.webkitRequestFullscreen).call(el);}else{(d.exitFullscreen||d.webkitExitFullscreen).call(d);}}
+function fsLabel(){const on=!!(document.fullscreenElement||document.webkitFullscreenElement);const b=document.getElementById('fsBtn');b.textContent=on?'✕ Iziet no pilnekrāna':'⛶ Pilnekrāns';b.title=on?'Iziet no pilnekrāna':'Atvērt pilnekrānā';setTimeout(fit,100);}
+document.addEventListener('fullscreenchange',fsLabel);document.addEventListener('webkitfullscreenchange',fsLabel);
 openCurtain();
 </script>
 </body>
